@@ -159,7 +159,7 @@ describe("build: .ics filtrados", () => {
   it("genera los ficheros, el mismo UID y SEQUENCE en todos y la lista en calendario.json", async () => {
     const { files } = await buildCalendarFiles({ today: "2026-10-24", log: () => {} });
     const names = Object.keys(files);
-    expect(names.filter((n) => n.endsWith(".ics"))).toHaveLength(3 + 165);
+    expect(names.filter((n) => n.endsWith(".ics"))).toHaveLength(4 + 165);
     for (const n of names.filter((x) => x.endsWith(".ics"))) expect(n).toMatch(GATEWAY);
     // Los de siempre siguen ahí.
     for (const n of ["calendario.ics", "calendario-01MIAR.ics", "calendario-02MIAR.ics"]) expect(names).toContain(n);
@@ -185,7 +185,7 @@ describe("build: .ics filtrados", () => {
     expect(combined).not.toContain("UID:01MIAR-P01-G2@");
 
     const json = JSON.parse(files["calendario.json"]!) as { suscripciones: unknown[]; filtrados: FilteredFeed[] };
-    expect(json.suscripciones).toHaveLength(3);
+    expect(json.suscripciones).toHaveLength(4);
     expect(json.filtrados).toHaveLength(165);
     expect(new Set(json.filtrados.map((f) => f.file))).toEqual(new Set(names.filter((n) => /-(?:todos|G\d)-(?:todas|F\d)\.ics$/.test(n))));
   });
@@ -193,7 +193,7 @@ describe("build: .ics filtrados", () => {
   it("con clave: todos los nombres la llevan, solo calendario.json los lista y ningún .ics la contiene", async () => {
     const { files } = await buildCalendarFiles({ icsKey: KEY, today: "2026-10-24", log: () => {} });
     const ics = Object.keys(files).filter((n) => n.endsWith(".ics"));
-    expect(ics).toHaveLength(168);
+    expect(ics).toHaveLength(169);
     for (const n of ics) {
       expect(n.startsWith(`calendario-${KEY}`)).toBe(true);
       expect(n).toMatch(GATEWAY);

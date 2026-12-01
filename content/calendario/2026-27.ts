@@ -8,18 +8,19 @@ import type { CalendarPack } from "../../shared/calendar/types.ts";
 const GUIA = {
   "01MIAR": "Guía docente de 01MIAR, curso 2026-2027",
   "02MIAR": "Guía docente de 02MIAR, curso 2026-2027",
+  "03MIAR": "Guía docente de 03MIAR, curso 2026-2027",
 } as const;
 const ACT = "2026-10-24";
 
 export const CALENDARIO_2026_27: CalendarPack = {
   meta: {
-    subject: "Máster en IA · 01MIAR y 02MIAR",
+    subject: "Máster en IA · 01MIAR, 02MIAR y 03MIAR",
     topic: "Calendario de clases y entregas",
     level: "máster",
     language: "es",
     author: "Comunidad IA Labs",
     license: "CC-BY-4.0",
-    source: "Guías docentes de 01MIAR y 02MIAR (2026-2027), citadas",
+    source: "Guías docentes de 01MIAR, 02MIAR y 03MIAR (2026-2027), citadas",
     updated: ACT,
   },
   zona: "Europe/Madrid",
@@ -69,6 +70,8 @@ export const CALENDARIO_2026_27: CalendarPack = {
     { id: "01MIAR-P02-G2", materia: "01MIAR", tipo: "practica", titulo: "Práctica 2", inicio: "2026-12-11T19:20", fin: "2026-12-11T20:40", grupo: "G2", fuente: GUIA["01MIAR"], actualizado: ACT },
     { id: "01MIAR-P02-G3", materia: "01MIAR", tipo: "practica", titulo: "Práctica 2", inicio: "2026-12-11T20:40", fin: "2026-12-11T22:00", grupo: "G3", fuente: GUIA["01MIAR"], actualizado: ACT },
     { id: "02MIAR-ACT3", materia: "02MIAR", tipo: "entrega", titulo: "Ejercicios entregables de prácticas (grupal)", inicio: "2026-12-11T23:59", fuente: GUIA["02MIAR"], actualizado: ACT },
+    { id: "03MIAR-TUT", materia: "03MIAR", tipo: "tutoria", titulo: "Tutoría colectiva inicial", inicio: "2026-12-14T18:00", fin: "2026-12-14T20:00", finEstimado: true, fuente: GUIA["03MIAR"], actualizado: "2026-12-01" },
+    { id: "03MIAR-S01", materia: "03MIAR", tipo: "sesion", titulo: "VC1 · Introducción a los algoritmos", inicio: "2026-12-16T18:00", fin: "2026-12-16T20:00", finEstimado: true, fuente: GUIA["03MIAR"], actualizado: "2026-12-01" },
     { id: "01MIAR-P03-G1", materia: "01MIAR", tipo: "practica", titulo: "Práctica 3", inicio: "2026-12-18T18:00", fin: "2026-12-18T19:20", grupo: "G1", fuente: GUIA["01MIAR"], actualizado: ACT },
     { id: "01MIAR-P03-G2", materia: "01MIAR", tipo: "practica", titulo: "Práctica 3", inicio: "2026-12-18T19:20", fin: "2026-12-18T20:40", grupo: "G2", fuente: GUIA["01MIAR"], actualizado: ACT },
     { id: "01MIAR-P03-G3", materia: "01MIAR", tipo: "practica", titulo: "Práctica 3", inicio: "2026-12-18T20:40", fin: "2026-12-18T22:00", grupo: "G3", fuente: GUIA["01MIAR"], actualizado: ACT },
