@@ -19,10 +19,11 @@ function filesUnder(dir: string): string[] {
 }
 
 describe("tabla de asignaturas", () => {
-  it("01MIAR es Python para la IA y 02MIAR, Matemáticas para la IA (guías 2026-2027)", () => {
+  it("01MIAR es Python para la IA, 02MIAR Matemáticas para la IA y 03MIAR Algoritmos de Optimización (guías 2026-2027)", () => {
     expect(SUBJECTS.map((s) => [s.code, s.short])).toEqual([
       ["01MIAR", "Python para la IA"],
       ["02MIAR", "Matemáticas para la IA"],
+      ["03MIAR", "Algoritmos de Optimización"],
     ]);
     expect(subjectLabel("02MIAR")).toBe("02MIAR · Matemáticas para la IA");
     expect(subjectLabel("01MIAR", "long")).toBe("01MIAR · Python para la Inteligencia Artificial");

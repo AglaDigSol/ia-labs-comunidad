@@ -224,7 +224,7 @@ describe("LabsRoutes como dependencia", () => {
   });
 
   it("exporta la tabla de asignaturas con los nombres de las guías 2026-2027", () => {
-    expect(SUBJECTS.map((x) => x.code)).toEqual(["01MIAR", "02MIAR"]);
+    expect(SUBJECTS.map((x) => x.code)).toEqual(["01MIAR", "02MIAR", "03MIAR"]);
     expect(subjectLabel("01MIAR")).toBe("01MIAR · Python para la IA");
     expect(subjectLabel("02MIAR", "long")).toBe("02MIAR · Matemáticas para la Inteligencia Artificial");
   });

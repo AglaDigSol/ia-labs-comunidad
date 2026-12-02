@@ -98,6 +98,7 @@ describe("CalendarPage", () => {
         { label: "Todas las materias", file: `calendario-${K}.ics` },
         { label: "01MIAR", file: `calendario-${K}-01MIAR.ics` },
         { label: "02MIAR", file: `calendario-${K}-02MIAR.ics` },
+        { label: "03MIAR", file: `calendario-${K}-03MIAR.ics` },
       ],
       filtrados: [
         { file: `calendario-${K}-02MIAR-G2-F2.ics`, materia: "02MIAR", seleccion: { "02MIAR": { grupo: "G2", franja: "F2" } } },

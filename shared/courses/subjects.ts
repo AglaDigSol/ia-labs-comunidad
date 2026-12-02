@@ -18,6 +18,7 @@ export interface Subject {
 export const SUBJECTS = [
   { code: "01MIAR", name: "Python para la Inteligencia Artificial", short: "Python para la IA", tag: "Python" },
   { code: "02MIAR", name: "Matemáticas para la Inteligencia Artificial", short: "Matemáticas para la IA", tag: "Matemáticas" },
+  { code: "03MIAR", name: "Algoritmos de Optimización", short: "Algoritmos de Optimización", tag: "Optimización" },
 ] as const satisfies readonly Subject[];
 
 export type SubjectCode = (typeof SUBJECTS)[number]["code"];

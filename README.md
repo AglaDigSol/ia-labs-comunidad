@@ -501,7 +501,7 @@ subdominio (gratis hasta 50 usuarios):
    - en Cloudflare Access, crea una aplicación *Self-hosted* con política **Bypass** solo para esas rutas exactas;
    - si el servidor tiene además su propio control de acceso (por ejemplo, un script que comprueba el pase de Access en
      cada petición), añade una excepción **solo para esos nombres exactos**.
-   - con los `.ics` filtrados son muchos ficheros (hoy 168): en vez de nombre a nombre, la regla puede ser el prefijo
+   - con los `.ics` filtrados son muchos ficheros (hoy 169): en vez de nombre a nombre, la regla puede ser el prefijo
      `/calendario-<clave>` seguido de `[A-Za-z0-9-]*\.ics`. Sin la clave nadie adivina ningún nombre.
 
    La app muestra esos enlaces en «Suscribirme» únicamente a quien ya ha entrado, porque los lee de `calendario.json`,
