@@ -64,7 +64,7 @@ export const CALENDARIO_2026_27: CalendarPack = {
     { id: "01MIAR-S11", materia: "01MIAR", tipo: "sesion", titulo: "Clase 11 · Tema 12: Procesamiento de datos", inicio: "2026-12-02T20:30", fin: "2026-12-02T22:30", fuente: GUIA["01MIAR"], actualizado: "2026-12-01", revision: 1 },
     { id: "02MIAR-P03-G3", materia: "02MIAR", tipo: "practica", titulo: "Práctica 3", inicio: "2026-12-03T20:00", fin: "2026-12-03T21:20", grupo: "G3", fuente: GUIA["02MIAR"], actualizado: ACT },
     { id: "01MIAR-EV3", materia: "01MIAR", tipo: "entrega", titulo: "Evidencia 3", inicio: "2026-12-07T08:00", fuente: GUIA["01MIAR"], actualizado: ACT },
-    { id: "01MIAR-S12", materia: "01MIAR", tipo: "sesion", titulo: "Clase 12 · Tema 13: Generadores", inicio: "2026-12-09T20:00", fin: "2026-12-09T22:00", fuente: GUIA["01MIAR"], actualizado: ACT },
+    { id: "01MIAR-S12", materia: "01MIAR", tipo: "sesion", titulo: "Clase 12 · Tema 13: Generadores", inicio: "2026-12-09T20:30", fin: "2026-12-09T22:00", fuente: "Aviso de 01MIAR en Blackboard, 2026-12-09", actualizado: "2026-12-09", revision: 1 },
     { id: "02MIAR-S13", materia: "02MIAR", tipo: "sesion", titulo: "Sesión 13 · Repaso y solución de ejercicios", inicio: "2026-12-10T20:00", fin: "2026-12-10T22:00", fuente: GUIA["02MIAR"], actualizado: ACT },
     { id: "01MIAR-P02-G1", materia: "01MIAR", tipo: "practica", titulo: "Práctica 2", inicio: "2026-12-11T18:00", fin: "2026-12-11T19:20", grupo: "G1", fuente: GUIA["01MIAR"], actualizado: ACT },
     { id: "01MIAR-P02-G2", materia: "01MIAR", tipo: "practica", titulo: "Práctica 2", inicio: "2026-12-11T19:20", fin: "2026-12-11T20:40", grupo: "G2", fuente: GUIA["01MIAR"], actualizado: ACT },
