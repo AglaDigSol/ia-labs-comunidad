@@ -88,5 +88,28 @@ export const CALENDARIO_2026_27: CalendarPack = {
     { id: "02MIAR-EX2-F2", materia: "02MIAR", tipo: "examen", titulo: "Examen 2ª convocatoria", inicio: "2027-02-12T20:00", fin: "2027-02-12T22:00", franja: "F2", fuente: GUIA["02MIAR"], actualizado: ACT },
     { id: "01MIAR-EX2-F1", materia: "01MIAR", tipo: "examen", titulo: "Examen 2ª convocatoria", inicio: "2027-02-19T12:00", fin: "2027-02-19T14:00", franja: "F1", fuente: GUIA["01MIAR"], actualizado: ACT },
     { id: "01MIAR-EX2-F2", materia: "01MIAR", tipo: "examen", titulo: "Examen 2ª convocatoria", inicio: "2027-02-19T20:00", fin: "2027-02-19T22:00", franja: "F2", fuente: GUIA["01MIAR"], actualizado: ACT },
+
+    // 03MIAR completo según guía docente (añadido 2026-12-14). AG3 en Blackboard figura vencida
+    // el 11/09/2026: fecha errónea de una edición anterior, pendiente de que el profesor la corrija;
+    // la guía pone los retos AG el 07/02/2027 y el 05/03/2027.
+    { id: "03MIAR-S03", materia: "03MIAR", tipo: "sesion", titulo: "Sesión 3 · Tema 3: Técnicas de diseño de algoritmos", inicio: "2027-01-11T20:00", fin: "2027-01-11T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-S04", materia: "03MIAR", tipo: "sesion", titulo: "Sesión 4 · Temas 4 y 5: Problemas tipo y de búsqueda", inicio: "2027-01-13T20:00", fin: "2027-01-13T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-S05", materia: "03MIAR", tipo: "sesion", titulo: "Sesión 5 · Tema 6: Descenso de gradiente · TC2 Proyecto final", inicio: "2027-01-18T20:00", fin: "2027-01-18T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-P01", materia: "03MIAR", tipo: "practica", titulo: "Práctica 1 · Algoritmos deterministas", inicio: "2027-01-20T18:00", fin: "2027-01-20T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-S07", materia: "03MIAR", tipo: "sesion", titulo: "Sesión 7 · Tema 7 (I): Métodos heurísticos y metaheurísticos", inicio: "2027-01-25T20:00", fin: "2027-01-25T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-ART", materia: "03MIAR", tipo: "entrega", titulo: "Artículo científico · prueba de análisis", inicio: "2027-01-27T23:59", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-P02", materia: "03MIAR", tipo: "practica", titulo: "Práctica 2 · Ramificación y poda, descenso de gradiente", inicio: "2027-01-27T18:00", fin: "2027-01-27T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-P03", materia: "03MIAR", tipo: "practica", titulo: "Práctica 3 · Algoritmos metaheurísticos", inicio: "2027-02-01T18:00", fin: "2027-02-01T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-S10", materia: "03MIAR", tipo: "sesion", titulo: "Sesión 10 · Tema 7 (II): Métodos inspirados en procesos físicos", inicio: "2027-02-03T20:00", fin: "2027-02-03T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-AG-FEB", materia: "03MIAR", tipo: "entrega", titulo: "Retos AG · entrega de febrero (AG3 en Blackboard figura vencida 11/09/2026, fecha errónea pendiente de corrección)", inicio: "2027-02-07T23:59", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-S11", materia: "03MIAR", tipo: "sesion", titulo: "Sesión 11 · Tema 7 (III): Métodos inspirados en la naturaleza", inicio: "2027-02-08T20:00", fin: "2027-02-08T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-S12", materia: "03MIAR", tipo: "sesion", titulo: "Sesión 12 · Tema 8: Algoritmos genéticos y evolutivos", inicio: "2027-02-10T20:00", fin: "2027-02-10T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-P04", materia: "03MIAR", tipo: "practica", titulo: "Práctica 4 · Algoritmos genéticos", inicio: "2027-02-17T18:00", fin: "2027-02-17T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-S14", materia: "03MIAR", tipo: "sesion", titulo: "Sesión 14 · TC3: Repaso y futuro", inicio: "2027-02-26T20:00", fin: "2027-02-26T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-FORO", materia: "03MIAR", tipo: "entrega", titulo: "Foro de debate · cierre", inicio: "2027-03-05T23:59", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-AG-FIN", materia: "03MIAR", tipo: "entrega", titulo: "Retos AG · entrega final", inicio: "2027-03-05T23:59", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-PROY", materia: "03MIAR", tipo: "entrega", titulo: "Proyecto de programación · entrega", inicio: "2027-03-05T23:59", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-EX1-F1", materia: "03MIAR", tipo: "examen", titulo: "Examen final 1ª convocatoria", inicio: "2027-03-05T12:00", fin: "2027-03-05T13:30", franja: "F1", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-EX1-F2", materia: "03MIAR", tipo: "examen", titulo: "Examen final 1ª convocatoria", inicio: "2027-03-05T20:00", fin: "2027-03-05T21:30", franja: "F2", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
   ],
 };
