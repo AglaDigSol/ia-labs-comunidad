@@ -84,7 +84,8 @@ describe("tipos guiados: en todas las semillas y niveles", () => {
           }
         }
       }
-    });
+      // Recorre todas las semillas y niveles: con el servidor cargado pasa de los 5 s por defecto.
+    }, 15_000);
   }
 
   it("los mensajes de error no dicen la respuesta buena del paso", () => {

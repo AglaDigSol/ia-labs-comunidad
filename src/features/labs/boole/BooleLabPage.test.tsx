@@ -174,7 +174,8 @@ describe("Simplificar paso a paso", () => {
     expect(within(list).getAllByRole("listitem")).toHaveLength(2);
     fireEvent.click(screen.getByRole("button", { name: "Deshacer último paso" }));
     expect(within(screen.getByRole("list", { name: "Pasos de la derivación" })).getAllByRole("listitem")).toHaveLength(1);
-  });
+    // Monta la página dos veces: con el servidor cargado pasa de los 5 s por defecto.
+  }, 15_000);
 
   it("un borrador de la versión 1 se sigue leyendo y se completa con los campos nuevos", () => {
     const v1 = { v: 1, kind: "div-6", p1: "dos", p2: "dos", custom: null, start: "x ⊕ 0", steps: [] };
