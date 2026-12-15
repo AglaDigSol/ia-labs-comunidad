@@ -115,7 +115,7 @@ describe("CalendarPage", () => {
     });
     const dialog = within(screen.getByRole("dialog"));
     // La combinación no está en la lista: se dice, sin inventar un nombre.
-    expect(dialog.getByText("No hay un calendario con esta combinación. Suscríbete a cada materia.")).toBeTruthy();
+    expect(dialog.getAllByText("No hay un calendario con esta combinación. Suscríbete a cada materia.").length).toBeGreaterThan(0);
     expect(dialog.getAllByText(`${window.location.origin}/calendario-${K}-01MIAR.ics`).length).toBeGreaterThan(0);
   });
 

@@ -74,7 +74,10 @@ describe("modelo", () => {
 
   it("filtra por grupo y franja sin ocultar los eventos comunes", () => {
     const g1 = applyFilters(events, { materia: "todas", tipo: "practica", grupo: "G1", franja: "todas" });
-    expect(g1.every((e) => e.grupo === "G1")).toBe(true);
+    // Prácticas comunes sin grupo (p. ej. 03MIAR) se quedan; ningún otro grupo pasa.
+    expect(g1.every((e) => !e.grupo || e.grupo === "G1")).toBe(true);
+    expect(g1.some((e) => e.grupo === "G1")).toBe(true);
+    expect(g1.some((e) => e.grupo === "G2" || e.grupo === "G3")).toBe(false);
     const all = applyFilters(events, { materia: "02MIAR", tipo: "todos", grupo: "G1", franja: "F2" });
     expect(all.some((e) => !e.grupo && !e.franja)).toBe(true);
     expect(all.some((e) => e.grupo === "G2" || e.franja === "F1")).toBe(false);
