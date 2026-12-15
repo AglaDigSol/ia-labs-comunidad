@@ -9,20 +9,21 @@ const GUIA = {
   "01MIAR": "Guía docente de 01MIAR, curso 2026-2027",
   "02MIAR": "Guía docente de 02MIAR, curso 2026-2027",
   "03MIAR": "Guía docente de 03MIAR, curso 2026-2027",
+  "04MIAR": "Guía docente de 04MIAR, curso 2026-2027",
   "05MIAR": "Guía docente de 05MIAR, curso 2026-2027",
 } as const;
 const ACT = "2026-10-24";
 
 export const CALENDARIO_2026_27: CalendarPack = {
   meta: {
-    subject: "Máster en IA · 01MIAR, 02MIAR, 03MIAR y 05MIAR",
+    subject: "Máster en IA · 01MIAR, 02MIAR, 03MIAR, 04MIAR y 05MIAR",
     topic: "Calendario de clases y entregas",
     level: "máster",
     language: "es",
     author: "Comunidad IA Labs",
     license: "CC-BY-4.0",
-    source: "Guías docentes de 01MIAR, 02MIAR, 03MIAR y 05MIAR (2026-2027), citadas",
-    updated: ACT,
+    source: "Guías docentes de 01MIAR, 02MIAR, 03MIAR, 04MIAR y 05MIAR (2026-2027), citadas",
+    updated: "2026-12-15",
   },
   zona: "Europe/Madrid",
   eventos: [
@@ -64,13 +65,14 @@ export const CALENDARIO_2026_27: CalendarPack = {
     { id: "02MIAR-P03-G2", materia: "02MIAR", tipo: "practica", titulo: "Práctica 3", inicio: "2026-12-02T18:00", fin: "2026-12-02T19:20", grupo: "G2", fuente: GUIA["02MIAR"], actualizado: ACT },
     { id: "01MIAR-S11", materia: "01MIAR", tipo: "sesion", titulo: "Clase 11 · Tema 12: Procesamiento de datos", inicio: "2026-12-02T20:30", fin: "2026-12-02T22:30", fuente: GUIA["01MIAR"], actualizado: "2026-12-01", revision: 1 },
     { id: "02MIAR-P03-G3", materia: "02MIAR", tipo: "practica", titulo: "Práctica 3", inicio: "2026-12-03T20:00", fin: "2026-12-03T21:20", grupo: "G3", fuente: GUIA["02MIAR"], actualizado: ACT },
-    { id: "01MIAR-EV3", materia: "01MIAR", tipo: "entrega", titulo: "Evidencia 3", inicio: "2026-12-07T08:00", fuente: GUIA["01MIAR"], actualizado: ACT },
+    { id: "01MIAR-EV3", materia: "01MIAR", tipo: "entrega", titulo: "Evidencia 3", inicio: "2026-12-08T23:59", fuente: "Correo de Franklin, 2026-12-04", actualizado: "2026-12-10", revision: 1 },
     { id: "01MIAR-S12", materia: "01MIAR", tipo: "sesion", titulo: "Clase 12 · Tema 13: Generadores", inicio: "2026-12-09T20:30", fin: "2026-12-09T22:00", fuente: "Aviso de 01MIAR en Blackboard, 2026-12-09", actualizado: "2026-12-09", revision: 1 },
+    { id: "01MIAR-REC1", materia: "01MIAR", tipo: "sesion", titulo: "Clase adicional · recuperación de la clase del lunes 7", inicio: "2026-12-10T18:00", fin: "2026-12-10T20:00", fuente: "Aviso de 01MIAR, 2026-12-09", actualizado: "2026-12-09" },
     { id: "02MIAR-S13", materia: "02MIAR", tipo: "sesion", titulo: "Sesión 13 · Repaso y solución de ejercicios", inicio: "2026-12-10T20:00", fin: "2026-12-10T22:00", fuente: GUIA["02MIAR"], actualizado: ACT },
     { id: "01MIAR-P02-G1", materia: "01MIAR", tipo: "practica", titulo: "Práctica 2", inicio: "2026-12-11T18:00", fin: "2026-12-11T19:20", grupo: "G1", fuente: GUIA["01MIAR"], actualizado: ACT },
     { id: "01MIAR-P02-G2", materia: "01MIAR", tipo: "practica", titulo: "Práctica 2", inicio: "2026-12-11T19:20", fin: "2026-12-11T20:40", grupo: "G2", fuente: GUIA["01MIAR"], actualizado: ACT },
     { id: "01MIAR-P02-G3", materia: "01MIAR", tipo: "practica", titulo: "Práctica 2", inicio: "2026-12-11T20:40", fin: "2026-12-11T22:00", grupo: "G3", fuente: GUIA["01MIAR"], actualizado: ACT },
-    { id: "02MIAR-ACT3", materia: "02MIAR", tipo: "entrega", titulo: "Ejercicios entregables de prácticas (grupal)", inicio: "2026-12-11T23:59", fuente: GUIA["02MIAR"], actualizado: ACT },
+    { id: "02MIAR-ACT3", materia: "02MIAR", tipo: "entrega", titulo: "Ejercicios entregables de prácticas (grupal)", inicio: "2026-12-11T00:59", fuente: "Plataforma VIU (Blackboard), 2026-12-10", actualizado: "2026-12-10", revision: 1 },
     { id: "03MIAR-TUT", materia: "03MIAR", tipo: "tutoria", titulo: "Tutoría colectiva inicial", inicio: "2026-12-14T18:00", fin: "2026-12-14T20:00", finEstimado: true, fuente: GUIA["03MIAR"], actualizado: "2026-12-01" },
     { id: "03MIAR-S01", materia: "03MIAR", tipo: "sesion", titulo: "VC1 · Introducción a los algoritmos", inicio: "2026-12-16T18:00", fin: "2026-12-16T20:00", finEstimado: true, fuente: GUIA["03MIAR"], actualizado: "2026-12-01" },
     { id: "01MIAR-P03-G1", materia: "01MIAR", tipo: "practica", titulo: "Práctica 3", inicio: "2026-12-18T18:00", fin: "2026-12-18T19:20", grupo: "G1", fuente: GUIA["01MIAR"], actualizado: ACT },
@@ -78,6 +80,7 @@ export const CALENDARIO_2026_27: CalendarPack = {
     { id: "01MIAR-P03-G3", materia: "01MIAR", tipo: "practica", titulo: "Práctica 3", inicio: "2026-12-18T20:40", fin: "2026-12-18T22:00", grupo: "G3", fuente: GUIA["01MIAR"], actualizado: ACT },
     { id: "02MIAR-ACT4", materia: "02MIAR", tipo: "foro", titulo: "Foro evaluable: Cadenas de Markov y Tensores", inicio: "2026-12-18T23:59", fuente: GUIA["02MIAR"], actualizado: ACT },
     { id: "01MIAR-EXDEMO", materia: "01MIAR", tipo: "examen", titulo: "Examen Demo · no evaluable · ventana 19-20 dic, 120 min al iniciar · SMOWL básico sin 2ª cámara", inicio: "2026-12-19T00:00", fin: "2026-12-20T23:59", fuente: "Comunicación 01MIAR (anuncio), revisado 2026-12-14", actualizado: "2026-12-14" },
+    { id: "02MIAR-TUT2", materia: "02MIAR", tipo: "tutoria", titulo: "Tutoría extra · solo dudas", inicio: "2027-01-07T20:30", fin: "2027-01-07T22:30", finEstimado: true, fuente: "Revisión del calendario con la plataforma VIU, 2026-12-10", actualizado: "2026-12-10" },
     { id: "02MIAR-EX1-F1", materia: "02MIAR", tipo: "examen", titulo: "Examen 1ª convocatoria", inicio: "2027-01-08T12:00", fin: "2027-01-08T14:00", franja: "F1", fuente: GUIA["02MIAR"], actualizado: ACT },
     { id: "02MIAR-EX1-F2", materia: "02MIAR", tipo: "examen", titulo: "Examen 1ª convocatoria", inicio: "2027-01-08T20:00", fin: "2027-01-08T22:00", franja: "F2", fuente: GUIA["02MIAR"], actualizado: ACT },
     { id: "01MIAR-EX1-F1", materia: "01MIAR", tipo: "examen", titulo: "Examen 1ª convocatoria", inicio: "2027-01-15T12:00", fin: "2027-01-15T14:00", franja: "F1", fuente: GUIA["01MIAR"], actualizado: ACT },
@@ -108,10 +111,13 @@ export const CALENDARIO_2026_27: CalendarPack = {
     { id: "03MIAR-P04", materia: "03MIAR", tipo: "practica", titulo: "Práctica 4 · Algoritmos genéticos", inicio: "2027-02-17T18:00", fin: "2027-02-17T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
     { id: "03MIAR-S14", materia: "03MIAR", tipo: "sesion", titulo: "Sesión 14 · TC3: Repaso y futuro", inicio: "2027-02-26T20:00", fin: "2027-02-26T22:00", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
     { id: "03MIAR-FORO", materia: "03MIAR", tipo: "entrega", titulo: "Foro de debate · cierre", inicio: "2027-03-05T23:59", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
-    { id: "03MIAR-AG-FIN", materia: "03MIAR", tipo: "entrega", titulo: "AG1, AG2 y AG3 · entrega (todas; AG3 11/09/2026 en Blackboard es errónea)", inicio: "2027-03-05T23:59", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "03MIAR-AG1", materia: "03MIAR", tipo: "entrega", titulo: "Actividad AG1", inicio: "2027-03-05T23:59", fuente: "Revisión del calendario con la plataforma VIU, 2026-12-10", actualizado: "2026-12-10" },
+    { id: "03MIAR-AG2", materia: "03MIAR", tipo: "entrega", titulo: "Actividad AG2", inicio: "2027-03-05T23:59", fuente: "Revisión del calendario con la plataforma VIU, 2026-12-10", actualizado: "2026-12-10" },
+    { id: "03MIAR-AG3", materia: "03MIAR", tipo: "entrega", titulo: "Actividad AG3 (la fecha 11/09/2026 en Blackboard es errónea)", inicio: "2027-03-05T23:59", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
     { id: "03MIAR-PROY", materia: "03MIAR", tipo: "entrega", titulo: "Proyecto de programación · entrega", inicio: "2027-03-05T23:59", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
     { id: "03MIAR-EX1-F1", materia: "03MIAR", tipo: "examen", titulo: "Examen final 1ª convocatoria", inicio: "2027-03-05T12:00", fin: "2027-03-05T13:30", franja: "F1", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
     { id: "03MIAR-EX1-F2", materia: "03MIAR", tipo: "examen", titulo: "Examen final 1ª convocatoria", inicio: "2027-03-05T20:00", fin: "2027-03-05T21:30", franja: "F2", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
+    { id: "04MIAR-S01", materia: "04MIAR", tipo: "sesion", titulo: "Sesión 1", inicio: "2027-02-04T20:00", fin: "2027-02-04T22:00", finEstimado: true, fuente: "Revisión del calendario con la plataforma VIU, 2026-12-10", actualizado: "2026-12-10" },
     // 05MIAR según guía docente, verificado en Blackboard 2026-12-15. Sesión 2: guía y Hub
     // dicen 17/12, Collaborate la tiene el 16/12; queda la fecha de la guía, por confirmar en clase.
     // Sesiones de febrero no incluidas: la guía trae fechas imposibles/repetidas (29/02/2027, 24/02/2026).

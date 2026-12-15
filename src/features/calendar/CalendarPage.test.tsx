@@ -50,7 +50,7 @@ describe("CalendarPage", () => {
     fireEvent.change(screen.getByLabelText("Materia"), { target: { value: "01MIAR" } });
     expect(screen.getAllByText("Grupo G3").length).toBeGreaterThan(0);
     expect(readKvPrefix("pref/calGroups")).toEqual([
-      { key: "pref/calGroups", value: { "01MIAR": { grupo: "todos", franja: "todas" }, "02MIAR": { grupo: "G1", franja: "todas" } } },
+      { key: "pref/calGroups", value: { "01MIAR": { grupo: "todos", franja: "todas" }, "02MIAR": { grupo: "G1", franja: "todas" }, "03MIAR": { grupo: "todos", franja: "todas" }, "05MIAR": { grupo: "todos", franja: "todas" } } },
     ]);
   });
 
@@ -69,6 +69,8 @@ describe("CalendarPage", () => {
     expect(readKvPrefix("pref/calGroups")[0]!.value).toEqual({
       "01MIAR": { grupo: "G2", franja: "F2" },
       "02MIAR": { grupo: "G2", franja: "F1" },
+      "03MIAR": { grupo: "todos", franja: "F1" },
+      "05MIAR": { grupo: "G2", franja: "todas" },
     });
   });
 

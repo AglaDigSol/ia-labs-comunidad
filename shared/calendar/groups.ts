@@ -131,8 +131,11 @@ export function combinedCount(options: readonly SubjectGroups[]): number {
 }
 
 /**
- * Todos los .ics filtrados: los de cada materia y, si caben en MAX_COMBINED_FEEDS, los combinados. La
- * elección «todos/todas» no genera fichero: es el .ics sin filtrar de siempre.
+ * Todos los .ics filtrados: los de cada materia y los combinados de las primeras materias (en orden
+ * de código) que quepan en MAX_COMBINED_FEEDS. Al añadir materias con grupo o franja (03MIAR, 05MIAR)
+ * las combinaciones de todas se disparan; limitar el combinado a ese subconjunto conserva los nombres
+ * ya suscritos (01MIAR+02MIAR) en vez de hacerlos desaparecer. La elección «todos/todas» no genera
+ * fichero: es el .ics sin filtrar de siempre.
  */
 export function filteredFeeds(options: readonly SubjectGroups[], prefix: string): FilteredFeed[] {
   const out: FilteredFeed[] = [];
@@ -143,9 +146,14 @@ export function filteredFeeds(options: readonly SubjectGroups[], prefix: string)
       out.push({ file: filteredFeedName(prefix, s.materia, seleccion), materia: s.materia, seleccion });
     }
   }
-  if (options.length > 0 && combinedCount(options) <= MAX_COMBINED_FEEDS) {
+  const combined: SubjectGroups[] = [];
+  for (const s of options) {
+    if (combinedCount([...combined, s]) > MAX_COMBINED_FEEDS) break;
+    combined.push(s);
+  }
+  if (combined.length > 1) {
     let combos: GroupPrefs[] = [{}];
-    for (const s of options) combos = combos.flatMap((p) => choicesOf(s).map((c) => ({ ...p, [s.materia]: c })));
+    for (const s of combined) combos = combos.flatMap((p) => choicesOf(s).map((c) => ({ ...p, [s.materia]: c })));
     for (const seleccion of combos) {
       if (Object.values(seleccion).every(isAllChoice)) continue;
       out.push({ file: filteredFeedName(prefix, "todas", seleccion), materia: "todas", seleccion });
@@ -185,7 +193,8 @@ export function pickFeed(
     const hit = feeds.find(
       (f) =>
         f.materia === "todas" &&
-        Object.keys(prefs).every((m) => sameChoice(f.seleccion[m], prefs[m])) &&
+        // Una materia fuera del combinado solo vale si no se filtra: el fichero la trae entera.
+        Object.keys(prefs).every((m) => (m in f.seleccion ? sameChoice(f.seleccion[m], prefs[m]) : isAllChoice(prefs[m]))) &&
         Object.keys(f.seleccion).every((m) => sameChoice(f.seleccion[m], prefs[m])),
     );
     return hit ? { kind: "feed", file: hit.file } : { kind: "missing" };
