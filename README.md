@@ -446,9 +446,12 @@ la elección global de antes (`pref/calGroup` y `pref/calSlot`, que se siguen ac
 
 El build genera además un `.ics` estático por elección:
 
-- por materia: `calendario-<materia>-<G1|G2|G3|todos>-<F1|F2|todas>.ics` (11 por materia);
-- de todas las materias, si hay como mucho 200 combinaciones: `calendario-todas-01MIAR-G2-F1-02MIAR-todos-todas.ics`
-  (las materias por orden de código; hoy 143). Si hubiera más, solo los de cada materia.
+- por materia: `calendario-<materia>-<G1|G2|G3|todos>-<F1|F2|todas>.ics`, solo con los grupos y franjas que tiene
+  esa materia (hoy 11 para 01MIAR y 02MIAR, 2 para 03MIAR y 3 para 05MIAR);
+- de todas las materias: `calendario-todas-01MIAR-G2-F1-02MIAR-todos-todas.ics` (hoy 143). Solo combinan las
+  elecciones de 01MIAR y 02MIAR (`COMBINED_MATERIAS`): esos nombres se publicaron en noviembre de 2026 y hay
+  suscripciones, así que no cambian al añadir asignaturas. Las demás materias van enteras en el combinado; para
+  filtrar sus grupos o franjas está el `.ics` de la materia. Si pasaran de 200 combinaciones, solo los de cada materia.
 
 «Todos / Todas» no genera fichero: es el `.ics` de siempre, que se mantiene para quien ya está suscrito. Con
 `CALENDAR_ICS_KEY` todos llevan la clave detrás de `calendario` y siguen entrando en la regla
@@ -501,7 +504,7 @@ subdominio (gratis hasta 50 usuarios):
    - en Cloudflare Access, crea una aplicación *Self-hosted* con política **Bypass** solo para esas rutas exactas;
    - si el servidor tiene además su propio control de acceso (por ejemplo, un script que comprueba el pase de Access en
      cada petición), añade una excepción **solo para esos nombres exactos**.
-   - con los `.ics` filtrados son muchos ficheros (hoy 169): en vez de nombre a nombre, la regla puede ser el prefijo
+   - con los `.ics` filtrados son muchos ficheros (hoy 175): en vez de nombre a nombre, la regla puede ser el prefijo
      `/calendario-<clave>` seguido de `[A-Za-z0-9-]*\.ics`. Sin la clave nadie adivina ningún nombre.
 
    La app muestra esos enlaces en «Suscribirme» únicamente a quien ya ha entrado, porque los lee de `calendario.json`,

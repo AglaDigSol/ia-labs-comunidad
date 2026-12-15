@@ -74,7 +74,8 @@ describe("modelo", () => {
 
   it("filtra por grupo y franja sin ocultar los eventos comunes", () => {
     const g1 = applyFilters(events, { materia: "todas", tipo: "practica", grupo: "G1", franja: "todas" });
-    expect(g1.every((e) => e.grupo === "G1")).toBe(true);
+    expect(g1.every((e) => !e.grupo || e.grupo === "G1")).toBe(true);
+    expect(g1.some((e) => e.grupo === "G1")).toBe(true);
     const all = applyFilters(events, { materia: "02MIAR", tipo: "todos", grupo: "G1", franja: "F2" });
     expect(all.some((e) => !e.grupo && !e.franja)).toBe(true);
     expect(all.some((e) => e.grupo === "G2" || e.franja === "F1")).toBe(false);
@@ -184,7 +185,7 @@ describe("feed externo (CALENDAR_ICS_URL)", () => {
     expect(all).not.toContain("SUPERSECRETO");
     expect(all).not.toContain("campus.example.invalid");
     const plain = Object.keys(r.files).filter((n) => !/-(?:G[123]|todos)-(?:F[12]|todas)\.ics$/.test(n));
-    expect(plain.sort()).toEqual(["calendario-01MIAR.ics", "calendario-02MIAR.ics", "calendario-03MIAR.ics", "calendario.ics", "calendario.json"]);
+    expect(plain.sort()).toEqual(["calendario-01MIAR.ics", "calendario-02MIAR.ics", "calendario-03MIAR.ics", "calendario-05MIAR.ics", "calendario.ics", "calendario.json"]);
   });
 
   it("si el feed falla, continúa solo con content/ sin mostrar la URL", async () => {

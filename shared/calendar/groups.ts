@@ -93,6 +93,14 @@ export function applyGroupPrefs<T extends Pick<CalendarEvent, "materia" | "grupo
 export const MAX_COMBINED_FEEDS = 200;
 
 /**
+ * Materias cuyas elecciones entran en los .ics combinados. Sus nombres se publicaron en noviembre de 2026
+ * y hay gente suscrita: no deben cambiar al añadir asignaturas. Las demás materias van siempre enteras en
+ * los combinados (como «todos/todas»), así que su elección no cambia el nombre ni multiplica los ficheros;
+ * para filtrar sus grupos o franjas está el .ics de cada materia.
+ */
+export const COMBINED_MATERIAS: readonly string[] = ["01MIAR", "02MIAR"];
+
+/**
  * Un .ics filtrado. `materia` es un código (una sola materia) o "todas" (todas las materias, cada una
  * con su elección). `seleccion` lleva la elección de cada materia con grupos que incluye el fichero.
  */
@@ -131,10 +139,15 @@ export function combinedCount(options: readonly SubjectGroups[]): number {
 }
 
 /**
- * Todos los .ics filtrados: los de cada materia y, si caben en MAX_COMBINED_FEEDS, los combinados. La
- * elección «todos/todas» no genera fichero: es el .ics sin filtrar de siempre.
+ * Todos los .ics filtrados: los de cada materia y, si caben en MAX_COMBINED_FEEDS, los combinados de las
+ * materias de `combinedMaterias` (las demás van enteras en ellos). La elección «todos/todas» no genera
+ * fichero: es el .ics sin filtrar de siempre.
  */
-export function filteredFeeds(options: readonly SubjectGroups[], prefix: string): FilteredFeed[] {
+export function filteredFeeds(
+  options: readonly SubjectGroups[],
+  prefix: string,
+  combinedMaterias: readonly string[] = COMBINED_MATERIAS,
+): FilteredFeed[] {
   const out: FilteredFeed[] = [];
   for (const s of options) {
     for (const c of choicesOf(s)) {
@@ -143,9 +156,10 @@ export function filteredFeeds(options: readonly SubjectGroups[], prefix: string)
       out.push({ file: filteredFeedName(prefix, s.materia, seleccion), materia: s.materia, seleccion });
     }
   }
-  if (options.length > 0 && combinedCount(options) <= MAX_COMBINED_FEEDS) {
+  const combinables = options.filter((s) => combinedMaterias.includes(s.materia));
+  if (combinables.length > 0 && combinedCount(combinables) <= MAX_COMBINED_FEEDS) {
     let combos: GroupPrefs[] = [{}];
-    for (const s of options) combos = combos.flatMap((p) => choicesOf(s).map((c) => ({ ...p, [s.materia]: c })));
+    for (const s of combinables) combos = combos.flatMap((p) => choicesOf(s).map((c) => ({ ...p, [s.materia]: c })));
     for (const seleccion of combos) {
       if (Object.values(seleccion).every(isAllChoice)) continue;
       out.push({ file: filteredFeedName(prefix, "todas", seleccion), materia: "todas", seleccion });

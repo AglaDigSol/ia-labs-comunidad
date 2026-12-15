@@ -50,7 +50,15 @@ describe("CalendarPage", () => {
     fireEvent.change(screen.getByLabelText("Materia"), { target: { value: "01MIAR" } });
     expect(screen.getAllByText("Grupo G3").length).toBeGreaterThan(0);
     expect(readKvPrefix("pref/calGroups")).toEqual([
-      { key: "pref/calGroups", value: { "01MIAR": { grupo: "todos", franja: "todas" }, "02MIAR": { grupo: "G1", franja: "todas" } } },
+      {
+        key: "pref/calGroups",
+        value: {
+          "01MIAR": { grupo: "todos", franja: "todas" },
+          "02MIAR": { grupo: "G1", franja: "todas" },
+          "03MIAR": { grupo: "todos", franja: "todas" },
+          "05MIAR": { grupo: "todos", franja: "todas" },
+        },
+      },
     ]);
   });
 
@@ -69,6 +77,8 @@ describe("CalendarPage", () => {
     expect(readKvPrefix("pref/calGroups")[0]!.value).toEqual({
       "01MIAR": { grupo: "G2", franja: "F2" },
       "02MIAR": { grupo: "G2", franja: "F1" },
+      "03MIAR": { grupo: "todos", franja: "F1" },
+      "05MIAR": { grupo: "G2", franja: "todas" },
     });
   });
 
@@ -99,6 +109,7 @@ describe("CalendarPage", () => {
         { label: "01MIAR", file: `calendario-${K}-01MIAR.ics` },
         { label: "02MIAR", file: `calendario-${K}-02MIAR.ics` },
         { label: "03MIAR", file: `calendario-${K}-03MIAR.ics` },
+        { label: "05MIAR", file: `calendario-${K}-05MIAR.ics` },
       ],
       filtrados: [
         { file: `calendario-${K}-02MIAR-G2-F2.ics`, materia: "02MIAR", seleccion: { "02MIAR": { grupo: "G2", franja: "F2" } } },
