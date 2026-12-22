@@ -3,6 +3,7 @@
 // añádelo a su lista y, en la página, dale una vista (src/features/labs/exercises/views.tsx).
 // Los tipos de un módulo opcional (module: "python") solo existen si se pide ese módulo: sin él no
 // aparecen en la lista, en «Mezclar» ni por su id en la URL.
+import { ALGORITHM_EXERCISES } from "./algorithms.ts";
 import { BOOLE_EXERCISES } from "./boole.ts";
 import { CALC_EXERCISES } from "./calculus.ts";
 import { CALC_ABS_EXTREMES } from "./calculus-extremes.ts";
@@ -19,6 +20,7 @@ import { PROB_EXERCISES } from "./probability.ts";
 import { PYTHON_EXERCISES } from "./python.ts";
 import { createRng, randomSeed } from "./random.ts";
 import { SET_EXERCISES } from "./sets.ts";
+import { SUPERVISED_EXERCISES } from "./supervised.ts";
 import { TENSOR_EXERCISES } from "./tensors.ts";
 import { EXERCISE_TOPICS, type ExerciseLevel, type ExerciseModules, type ExerciseTopic, type ExerciseType } from "./types.ts";
 
@@ -50,6 +52,8 @@ export const EXERCISE_TYPES: readonly AnyExerciseType[] = [
   // Formas de arrays y desbordamiento: del tema Python, pero sin Pyodide (no ejecutan código), así que
   // están siempre, con el módulo encendido o sin él.
   ...NUMPY_SHAPE_EXERCISES,
+  ...ALGORITHM_EXERCISES,
+  ...SUPERVISED_EXERCISES,
 ];
 
 const BY_ID = new Map(EXERCISE_TYPES.map((t) => [t.id, t]));

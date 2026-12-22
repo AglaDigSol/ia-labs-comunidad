@@ -11,6 +11,8 @@ export const GradeComponentSchema = z.strictObject({
   label: z.string().trim().min(1).max(80),
   weightPct: z.number().int().min(1).max(100),
   isExam: z.boolean(),
+  /** Nota mínima en esta parte para aprobar, en centésimas (500 = 5,0). Sin ella, no hay mínimo propio. */
+  min100: z.number().int().min(1).max(1000).optional(),
   /** De dónde sale este peso y cuándo se comprobó. */
   source: SourceRefSchema,
 });
@@ -21,6 +23,10 @@ export const CourseSchema = z
     id: z.string().regex(COURSE_ID_RE),
     name: z.string().trim().min(1).max(120),
     examWeightPct: z.number().int().min(1).max(100),
+    /** Mínimo de la media del portafolio, en centésimas (por defecto 500; 0 si la guía pide mínimos por actividad). */
+    portfolioMin100: z.number().int().min(0).max(1000).optional(),
+    /** Reglas de la guía que la calculadora no puede comprobar con estas notas. */
+    notes: z.array(z.string().trim().min(1).max(300)).max(5).optional(),
     components: z.array(GradeComponentSchema).min(2),
   })
   .superRefine((c, ctx) => {

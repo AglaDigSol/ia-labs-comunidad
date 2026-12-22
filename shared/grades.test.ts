@@ -237,3 +237,36 @@ describe("edge cases", () => {
     expect(minExam(901, all(m02, 800, null), m02.examWeightPct).status).toBe("unreachable");
   });
 });
+
+describe("mínimos por actividad (03MIAR y 05MIAR)", () => {
+  const acc = (id: string, values: Record<string, number>) => {
+    const c = COURSES.find((x) => x.id === id)!;
+    return { c, a: accumulate(c.components, values, c.portfolioMin100) };
+  };
+
+  it("el foro no tiene mínimo: un 0 no suspende, aunque la media del portafolio baje de 5,0", () => {
+    const { c, a } = acc("05MIAR", { foro: 0, weka: 500, vision: 500, "test-lab": 500, exam: 1000 });
+    expect(portfolioGrade(a)).toBeLessThan(500);
+    expect(finalOutcome(a, c.examWeightPct)).toEqual({ final100: 650, passed: true, provisional: false, failedBlock: null });
+  });
+
+  it("cada una de las demás, sí: con un 4,99 no hay nota de examen que valga", () => {
+    for (const [id, all] of [
+      ["03MIAR", { foro: 1000, retos: 1000, articulo: 1000, proyecto: 1000 }],
+      ["05MIAR", { foro: 1000, weka: 1000, vision: 1000, "test-lab": 1000 }],
+    ] as const)
+      for (const k of Object.keys(all).filter((x) => x !== "foro")) {
+        const { c, a } = acc(id, { ...all, [k]: 499 });
+        expect(minExam(500, a, c.examWeightPct).status, `${id} ${k}`).toBe("blocked");
+        const done = acc(id, { ...all, [k]: 499, exam: 1000 });
+        expect(finalOutcome(done.a, c.examWeightPct)).toMatchObject({ passed: false, failedBlock: "activity" });
+      }
+  });
+
+  it("con actividades pendientes: la media que falta nunca baja del mínimo, y una suspensa lo bloquea", () => {
+    const ok = acc("03MIAR", { proyecto: 1000, exam: 1000 });
+    expect(minAverage(500, ok.a, ok.c.examWeightPct)).toEqual({ status: "ok", needed100: 500, byBlockMin: true });
+    const bad = acc("03MIAR", { proyecto: 400 });
+    expect(minAverage(500, bad.a, bad.c.examWeightPct).status).toBe("blocked");
+  });
+});

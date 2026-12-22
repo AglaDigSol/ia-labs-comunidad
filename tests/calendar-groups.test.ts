@@ -29,7 +29,7 @@ describe("subjectGroups y normalizeChoice", () => {
       { materia: "01MIAR", grupos: ["G1", "G2", "G3"], franjas: ["F1", "F2"] },
       { materia: "02MIAR", grupos: ["G1", "G2", "G3"], franjas: ["F1", "F2"] },
       { materia: "03MIAR", grupos: [], franjas: ["F1", "F2"] },
-      { materia: "05MIAR", grupos: ["G1", "G2", "G3"], franjas: [] },
+      { materia: "05MIAR", grupos: ["G1", "G2", "G3"], franjas: ["F1", "F2"] },
     ]);
     expect(subjectGroups([{ materia: "X1", grupo: "G2" }, { materia: "Y1" }])).toEqual([{ materia: "X1", grupos: ["G2"], franjas: [] }]);
   });
@@ -50,7 +50,7 @@ describe("migración desde pref/calGroup y pref/calSlot", () => {
       "01MIAR": { grupo: "G2", franja: "F1" },
       "02MIAR": { grupo: "G2", franja: "F1" },
       "03MIAR": { grupo: "todos", franja: "F1" },
-      "05MIAR": { grupo: "G2", franja: "todas" },
+      "05MIAR": { grupo: "G2", franja: "F1" },
     });
   });
 
@@ -125,14 +125,14 @@ describe(".ics filtrados", () => {
     expect(new Set(feeds.map((f) => f.file)).size).toBe(feeds.length);
   });
 
-  it("por materia 11+11+2+3 y 143 combinados 01+02 («todos/todas» es el .ics de siempre)", () => {
-    // Todas las materias darían 1728 combinaciones: el combinado se limita a 01MIAR+02MIAR para
+  it("por materia 11+11+2+11 y 143 combinados 01+02 («todos/todas» es el .ics de siempre)", () => {
+    // Todas las materias darían 5184 combinaciones: el combinado se limita a 01MIAR+02MIAR para
     // conservar los nombres ya suscritos; 03MIAR y 05MIAR tienen su .ics filtrado por materia.
-    expect(combinedCount(OPTIONS)).toBe(1728);
+    expect(combinedCount(OPTIONS)).toBe(5184);
     expect(feeds.filter((f) => f.materia === "01MIAR")).toHaveLength(11);
     expect(feeds.filter((f) => f.materia === "02MIAR")).toHaveLength(11);
     expect(feeds.filter((f) => f.materia === "03MIAR")).toHaveLength(2);
-    expect(feeds.filter((f) => f.materia === "05MIAR")).toHaveLength(3);
+    expect(feeds.filter((f) => f.materia === "05MIAR")).toHaveLength(11);
     expect(feeds.filter((f) => f.materia === "todas")).toHaveLength(143);
   });
 
@@ -179,7 +179,7 @@ describe("build: .ics filtrados", () => {
   it("genera los ficheros, el mismo UID y SEQUENCE en todos y la lista en calendario.json", async () => {
     const { files } = await buildCalendarFiles({ today: "2026-10-24", log: () => {} });
     const names = Object.keys(files);
-    expect(names.filter((n) => n.endsWith(".ics"))).toHaveLength(6 + 170);
+    expect(names.filter((n) => n.endsWith(".ics"))).toHaveLength(6 + 178);
     for (const n of names.filter((x) => x.endsWith(".ics"))) expect(n).toMatch(GATEWAY);
     // Los de siempre siguen ahí.
     for (const n of ["calendario.ics", "calendario-01MIAR.ics", "calendario-02MIAR.ics", "calendario-03MIAR.ics", "calendario-04MIAR.ics", "calendario-05MIAR.ics"]) expect(names).toContain(n);
@@ -206,14 +206,14 @@ describe("build: .ics filtrados", () => {
 
     const json = JSON.parse(files["calendario.json"]!) as { suscripciones: unknown[]; filtrados: FilteredFeed[] };
     expect(json.suscripciones).toHaveLength(6);
-    expect(json.filtrados).toHaveLength(170);
+    expect(json.filtrados).toHaveLength(178);
     expect(new Set(json.filtrados.map((f) => f.file))).toEqual(new Set(names.filter((n) => /-(?:todos|G\d)-(?:todas|F\d)\.ics$/.test(n))));
   });
 
   it("con clave: todos los nombres la llevan, solo calendario.json los lista y ningún .ics la contiene", async () => {
     const { files } = await buildCalendarFiles({ icsKey: KEY, today: "2026-10-24", log: () => {} });
     const ics = Object.keys(files).filter((n) => n.endsWith(".ics"));
-    expect(ics).toHaveLength(176);
+    expect(ics).toHaveLength(184);
     for (const n of ics) {
       expect(n.startsWith(`calendario-${KEY}`)).toBe(true);
       expect(n).toMatch(GATEWAY);

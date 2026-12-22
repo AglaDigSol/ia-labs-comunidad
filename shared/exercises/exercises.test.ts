@@ -113,7 +113,7 @@ describe("registro", () => {
     }
     expect(exerciseType("no-existe")).toBeNull();
     // «Python (01MIAR)» está también sin el módulo: sus tipos sin Pyodide (formas de arrays, desbordamiento).
-    expect(exerciseTopics().map((t) => t.id)).toEqual(["logica", "predicados", "conjuntos", "combinatoria", "boole", "algebra-lineal", "calculo", "probabilidad", "markov", "python"]);
+    expect(exerciseTopics().map((t) => t.id)).toEqual(["logica", "predicados", "conjuntos", "combinatoria", "boole", "algebra-lineal", "calculo", "probabilidad", "markov", "python", "algoritmos", "supervisado"]);
     expect(EXERCISE_TYPES.filter((t) => t.topic === "python" && !t.module).map((t) => t.id)).toEqual(["py-forma-datos", "py-numpy-ejes", "py-desbordamiento"]);
   });
 

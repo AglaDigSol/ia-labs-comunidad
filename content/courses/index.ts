@@ -3,5 +3,7 @@
 import type { Course } from "../../shared/courses/types.ts";
 import { MIAR01 } from "./01MIAR.ts";
 import { MIAR02 } from "./02MIAR.ts";
+import { MIAR03 } from "./03MIAR.ts";
+import { MIAR05 } from "./05MIAR.ts";
 
-export const COURSES: Course[] = [MIAR01, MIAR02];
+export const COURSES: Course[] = [MIAR01, MIAR02, MIAR03, MIAR05];

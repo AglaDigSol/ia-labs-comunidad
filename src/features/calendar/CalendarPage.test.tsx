@@ -70,7 +70,7 @@ describe("CalendarPage", () => {
       "01MIAR": { grupo: "G2", franja: "F2" },
       "02MIAR": { grupo: "G2", franja: "F1" },
       "03MIAR": { grupo: "todos", franja: "F1" },
-      "05MIAR": { grupo: "G2", franja: "todas" },
+      "05MIAR": { grupo: "G2", franja: "F1" },
     });
   });
 
