@@ -12,6 +12,22 @@ Todos los cambios relevantes de este proyecto se anotan aquí. El formato sigue
   activar/desactivar).
 - Sincronización opcional con cuentas sobre la interfaz `StorageAdapter`.
 
+## [Sin publicar]
+
+Primeros ejercicios de 03MIAR y 05MIAR, y las dos asignaturas en la calculadora de notas.
+
+### Añadido
+
+- Tema «Algoritmos de optimización (03MIAR)»: `alg-ordenacion`, `alg-recurrencia`, `alg-voraz-dinamica`,
+  `alg-arbol-minimo`, `alg-mochila` y `alg-pareto`.
+- Tema «Aprendizaje supervisado (05MIAR)»: `sup-escalar`, `sup-atipicos`, `sup-imputar`, `sup-validacion`,
+  `sup-ajuste`, `sup-confusion`, `sup-regresion` y `sup-vecinos`.
+- Notas: 03MIAR y 05MIAR, con un mínimo por actividad (`min100`) y las reglas de la guía que la calculadora no
+  comprueba (`notes`). Las flashcards propias ya se pueden guardar en esas asignaturas.
+- Calendario: clases y práctica de febrero con fecha válida en la guía, test del laboratorio virtual (03/03/2027), examen final por franjas (12/03/2027) y script
+  (15/03/2027) de 05MIAR, y el tema de sus sesiones. Con las franjas, 05MIAR pasa de 3 a 11 calendarios filtrados; los
+  nombres anteriores no cambian.
+
 ## [0.21.0] - 2026-11-20
 
 Trece tipos nuevos en el banco de ejercicios, con corrección paso a paso, y las Evidencias 2 y 4 de 01MIAR en el

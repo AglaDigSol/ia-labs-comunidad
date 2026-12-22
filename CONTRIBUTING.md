@@ -55,7 +55,9 @@ Para un bloque nuevo, crea un fichero junto a los demás y regístralo en `conte
 1. Copia `content/courses/01MIAR.ts` con el código de la asignatura.
 2. Rellena los componentes: los pesos tienen que sumar 100 % y debe haber exactamente un examen.
 3. Cada peso lleva `source`: título de la guía docente, curso académico y fecha de comprobación. **Sin URL del campus.**
-4. Añádela a `content/courses/index.ts`.
+4. Si la guía pide un mínimo en una actividad, ponlo en `min100` (500 = 5,0). Si no pide un 5 de media en el portafolio,
+   `portfolioMin100: 0`. Las reglas que la calculadora no puede comprobar van en `notes`.
+5. Añádela a `content/courses/index.ts`.
 
 ### Eventos del calendario
 

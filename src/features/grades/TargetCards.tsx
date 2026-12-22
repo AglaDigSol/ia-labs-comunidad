@@ -1,13 +1,13 @@
 import { Check, Info, OctagonAlert, OctagonX } from "lucide-react";
 import type { Course } from "../../../shared/courses/types.ts";
 import {
-  BLOCK_MIN,
   type Accum,
   finalOutcome,
   formatGrade,
   mention,
   minAverage,
   minExam,
+  portfolioBlocked,
   portfolioGrade,
   targetsFor,
 } from "../../../shared/grades.ts";
@@ -42,8 +42,9 @@ function TargetCard({
     copy = "Introduce tus notas para ver cuánto necesitas";
     chip = null;
   } else if (r.status === "blocked") {
-    copy =
-      "No alcanzable en esta convocatoria: el portafolio está por debajo de 5,0";
+    copy = acc.belowMin?.length
+      ? `No alcanzable en esta convocatoria: ${acc.belowMin.join(" y ")} por debajo de su mínimo`
+      : "No alcanzable en esta convocatoria: el portafolio está por debajo de 5,0";
     tone = "crit";
     chip = (
       <Chip tone="crit">
@@ -67,7 +68,7 @@ function TargetCard({
     number = x;
     copy = partial
       ? r.byBlockMin
-        ? `Necesitas una media de al menos ${x} en lo que falta (mínimo de 5,0 por bloque)`
+        ? `Necesitas una media de al menos ${x} en lo que falta (mínimo de 5,0 ${acc.portfolioMin100 === 0 ? "por parte" : "por bloque"})`
         : `Necesitas una media de ${x} en lo que falta (portafolio pendiente y examen)`
       : r.byBlockMin
         ? "Necesitas 5,0 en el examen (mínimo por bloque)"
@@ -128,7 +129,8 @@ export function TargetCards({
   const portfolio = portfolioGrade(acc);
   const noneEntered = acc.enteredWeightPct === 0 && acc.exam100 === null;
   const partial = !acc.allPortfolioEntered && !noneEntered;
-  const blockedPortfolio = acc.allPortfolioEntered && portfolio < BLOCK_MIN;
+  const perActivity = course.portfolioMin100 === 0;
+  const blockedPortfolio = portfolioBlocked(acc);
   const outcome = finalOutcome(acc, course.examWeightPct);
   const barPct =
     acc.portfolioWeightPct === 0
@@ -182,7 +184,9 @@ export function TargetCards({
             className="mt-0.5 shrink-0"
           />
           <p>
-            {`Tu portafolio está en ${formatGrade(portfolio)}: necesitas al menos 5,0 en el bloque de portafolio para aprobar en esta convocatoria.`}
+            {acc.belowMin?.length
+              ? `Por debajo de su mínimo: ${acc.belowMin.join(", ")}. Hay que recuperarlo para aprobar.`
+              : `Tu portafolio está en ${formatGrade(portfolio)}: necesitas al menos 5,0 en el bloque de portafolio para aprobar en esta convocatoria.`}
           </p>
         </div>
       ) : null}
@@ -193,7 +197,7 @@ export function TargetCards({
         >
           <Info size={20} aria-hidden="true" className="mt-0.5 shrink-0" />
           <p>
-            {`Con lo introducido hasta ahora, tu portafolio va en ${formatGrade(portfolio)} (los pendientes cuentan como 0). Recuerda que necesitas al menos 5,0 en el bloque de portafolio.`}
+            {`Con lo introducido hasta ahora, tu portafolio va en ${formatGrade(portfolio)} (los pendientes cuentan como 0). Recuerda que necesitas al menos 5,0 en ${perActivity ? "cada parte que marca un mínimo" : "el bloque de portafolio"}.`}
           </p>
         </div>
       ) : null}
@@ -221,6 +225,9 @@ export function TargetCards({
           </p>
           {outcome.failedBlock === "exam" ? (
             <p className="text-crit">El examen está por debajo de 5,0</p>
+          ) : null}
+          {outcome.failedBlock === "activity" ? (
+            <p className="text-crit">Hay una actividad por debajo de su mínimo</p>
           ) : null}
           {outcome.failedBlock === "portfolio" ? (
             <p className="text-crit">El portafolio está por debajo de 5,0</p>

@@ -35,6 +35,7 @@ function GradeRow({ courseId, component: c, draft, stored, onChange, onBlur }: R
     <tr className="border-t border-border align-top">
       <td className="py-2 pr-3">
         <label htmlFor={inputId}>{c.label}</label>
+        {c.min100 !== undefined ? <p className="text-[14px] text-muted">{`Mínimo ${formatGrade(c.min100)}`}</p> : null}
       </td>
       <td className="mono py-2 pr-3 text-muted">{c.weightPct} %</td>
       <td className="w-32 py-2">

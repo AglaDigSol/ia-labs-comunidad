@@ -71,7 +71,7 @@ export function GradesPage() {
   );
 
   const liveValues = useDebounced(values, ANNOUNCE_DEBOUNCE_MS);
-  const acc = useMemo(() => accumulate(course.components, liveValues), [course, liveValues]);
+  const acc = useMemo(() => accumulate(course.components, liveValues, course.portfolioMin100), [course, liveValues]);
 
   const commit = useCallback((courseId: string, componentId: string, value100: number | null) => {
     const key = keys.grade(courseId, componentId);
@@ -161,6 +161,16 @@ export function GradesPage() {
             onChange={onChange}
             onBlur={onBlur}
           />
+          {course.notes ? (
+            <div className="flex flex-col gap-1 text-[14px]">
+              <h2 className="font-semibold">Lo que la calculadora no comprueba</h2>
+              <ul className="list-disc pl-5">
+                {course.notes.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <MhThresholdField mh100={mh100} />
           <LiveFormula course={course} values={liveValues} accum={acc.accum} />
           <ul className="text-[14px] text-muted">

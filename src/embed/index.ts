@@ -147,6 +147,8 @@ export * from "../../shared/exercises/linalg.ts";
 export * from "../../shared/exercises/calculus.ts";
 export * from "../../shared/exercises/probability.ts";
 export * from "../../shared/exercises/markov.ts";
+export { ALGORITHM_EXERCISES } from "../../shared/exercises/algorithms.ts";
+export { SUPERVISED_EXERCISES } from "../../shared/exercises/supervised.ts";
 export * from "../../shared/exercises/registry.ts";
 export * from "../../shared/exercises/choice.ts";
 

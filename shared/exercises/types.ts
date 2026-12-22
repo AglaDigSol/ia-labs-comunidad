@@ -28,6 +28,8 @@ export const EXERCISE_TOPICS = [
   { id: "probabilidad", label: "Probabilidad" },
   { id: "markov", label: "Cadenas de Markov" },
   { id: "python", label: "Python (01MIAR)" },
+  { id: "algoritmos", label: "Algoritmos de optimización (03MIAR)" },
+  { id: "supervisado", label: "Aprendizaje supervisado (05MIAR)" },
 ] as const;
 export type ExerciseTopic = (typeof EXERCISE_TOPICS)[number]["id"];
 

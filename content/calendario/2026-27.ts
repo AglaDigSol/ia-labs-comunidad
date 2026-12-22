@@ -23,7 +23,7 @@ export const CALENDARIO_2026_27: CalendarPack = {
     author: "Comunidad IA Labs",
     license: "CC-BY-4.0",
     source: "Guías docentes de 01MIAR, 02MIAR, 03MIAR, 04MIAR y 05MIAR (2026-2027), citadas",
-    updated: "2026-12-15",
+    updated: "2026-12-22",
   },
   zona: "Europe/Madrid",
   eventos: [
@@ -118,22 +118,33 @@ export const CALENDARIO_2026_27: CalendarPack = {
     { id: "03MIAR-EX1-F1", materia: "03MIAR", tipo: "examen", titulo: "Examen final 1ª convocatoria", inicio: "2027-03-05T12:00", fin: "2027-03-05T13:30", franja: "F1", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
     { id: "03MIAR-EX1-F2", materia: "03MIAR", tipo: "examen", titulo: "Examen final 1ª convocatoria", inicio: "2027-03-05T20:00", fin: "2027-03-05T21:30", franja: "F2", fuente: GUIA["03MIAR"], actualizado: "2026-12-14" },
     { id: "04MIAR-S01", materia: "04MIAR", tipo: "sesion", titulo: "Sesión 1", inicio: "2027-02-04T20:00", fin: "2027-02-04T22:00", finEstimado: true, fuente: "Revisión del calendario con la plataforma VIU, 2026-12-10", actualizado: "2026-12-10" },
-    // 05MIAR según guía docente, verificado en Blackboard 2026-12-15. Sesión 2: guía y Hub
-    // dicen 17/12, Collaborate la tiene el 16/12; queda la fecha de la guía, por confirmar en clase.
-    // Sesiones de febrero no incluidas: la guía trae fechas imposibles/repetidas (29/02/2027, 24/02/2026).
+    // 05MIAR según guía docente, verificado en Blackboard 2026-12-15. La Sesión 2 se dio el 17/12, como
+    // decía la guía.
+    // En febrero solo están las clases con fecha posible en la guía, sin número de sesión. Faltan dos, con fecha
+    // imposible o de otro año: la de descenso de gradiente y regresión polinómica (29/02/2027) y una práctica
+    // (24/02/2026).
     { id: "05MIAR-S01", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 1 · Tema 1: Metodología y tipos de aprendizaje", inicio: "2026-12-15T20:00", fin: "2026-12-15T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
-    { id: "05MIAR-S02", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 2 · fecha por confirmar (guía/Hub 17 dic, Collaborate 16 dic)", inicio: "2026-12-17T20:00", fin: "2026-12-17T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
-    { id: "05MIAR-S03", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 3", inicio: "2027-01-07T20:00", fin: "2027-01-07T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
+    { id: "05MIAR-S02", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 2 · Tema 1: Estructura, limpieza y acondicionamiento de datos", inicio: "2026-12-17T20:00", fin: "2026-12-17T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-S03", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 3 · Tema 2: Hold-out, validación cruzada y ajuste de parámetros", inicio: "2027-01-07T20:00", fin: "2027-01-07T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
     { id: "05MIAR-P01-G1", materia: "05MIAR", tipo: "practica", titulo: "Sesión 4 · práctica", inicio: "2027-01-12T18:00", fin: "2027-01-12T19:20", grupo: "G1", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
     { id: "05MIAR-P01-G2", materia: "05MIAR", tipo: "practica", titulo: "Sesión 4 · práctica", inicio: "2027-01-12T19:20", fin: "2027-01-12T20:40", grupo: "G2", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
     { id: "05MIAR-P01-G3", materia: "05MIAR", tipo: "practica", titulo: "Sesión 4 · práctica", inicio: "2027-01-12T20:40", fin: "2027-01-12T22:00", grupo: "G3", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
     { id: "05MIAR-FORO", materia: "05MIAR", tipo: "foro", titulo: "Foro de debate · cierre", inicio: "2027-01-14T23:59", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
-    { id: "05MIAR-S05", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 5", inicio: "2027-01-14T20:00", fin: "2027-01-14T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
-    { id: "05MIAR-S06", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 6", inicio: "2027-01-19T20:00", fin: "2027-01-19T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
-    { id: "05MIAR-S07", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 7", inicio: "2027-01-21T20:00", fin: "2027-01-21T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
-    { id: "05MIAR-S08", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 8", inicio: "2027-01-26T20:00", fin: "2027-01-26T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
-    { id: "05MIAR-S09", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 9", inicio: "2027-01-28T20:00", fin: "2027-01-28T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
+    { id: "05MIAR-S05", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 5 · Tema 2: Evaluación en regresión y en clasificación", inicio: "2027-01-14T20:00", fin: "2027-01-14T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-S06", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 6 · Tema 3: Estadísticos unidimensionales", inicio: "2027-01-19T20:00", fin: "2027-01-19T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-S07", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 7 · Tema 3: Estadísticos de forma en imágenes", inicio: "2027-01-21T20:00", fin: "2027-01-21T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-S08", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 8 · Tema 3: Estadísticos de textura en imágenes", inicio: "2027-01-26T20:00", fin: "2027-01-26T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-S09", materia: "05MIAR", tipo: "sesion", titulo: "Sesión 9 · Tema 4: Regresión lineal múltiple, distancias y KNN", inicio: "2027-01-28T20:00", fin: "2027-01-28T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
     { id: "05MIAR-WEKA", materia: "05MIAR", tipo: "entrega", titulo: "Actividad Weka C1 · entrega", inicio: "2027-02-02T23:59", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
     { id: "05MIAR-CV", materia: "05MIAR", tipo: "entrega", titulo: "Actividad Computer Vision C1 · entrega", inicio: "2027-02-09T23:59", fuente: GUIA["05MIAR"], actualizado: "2026-12-15" },
+    { id: "05MIAR-P02-G1", materia: "05MIAR", tipo: "practica", titulo: "Práctica de febrero", inicio: "2027-02-02T18:00", fin: "2027-02-02T19:20", grupo: "G1", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-P02-G2", materia: "05MIAR", tipo: "practica", titulo: "Práctica de febrero", inicio: "2027-02-02T19:20", fin: "2027-02-02T20:40", grupo: "G2", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-P02-G3", materia: "05MIAR", tipo: "practica", titulo: "Práctica de febrero", inicio: "2027-02-02T20:40", fin: "2027-02-02T22:00", grupo: "G3", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-T05A", materia: "05MIAR", tipo: "sesion", titulo: "Clase · Tema 5: Regresión logística y árboles", inicio: "2027-02-05T20:00", fin: "2027-02-05T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-T05B", materia: "05MIAR", tipo: "sesion", titulo: "Clase · Tema 5: SVM, bagging y boosting", inicio: "2027-02-09T20:00", fin: "2027-02-09T22:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-LIV", materia: "05MIAR", tipo: "test", titulo: "Test del laboratorio virtual", inicio: "2027-03-03T18:00", fin: "2027-03-03T19:00", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-EX1-F1", materia: "05MIAR", tipo: "examen", titulo: "Examen final 1ª convocatoria", inicio: "2027-03-12T12:00", fin: "2027-03-12T13:00", franja: "F1", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-EX1-F2", materia: "05MIAR", tipo: "examen", titulo: "Examen final 1ª convocatoria", inicio: "2027-03-12T20:00", fin: "2027-03-12T21:00", franja: "F2", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
+    { id: "05MIAR-SCRIPT", materia: "05MIAR", tipo: "entrega", titulo: "Script de programación de la prueba final · entrega", inicio: "2027-03-15T23:59", fuente: GUIA["05MIAR"], actualizado: "2026-12-22" },
   ],
 };

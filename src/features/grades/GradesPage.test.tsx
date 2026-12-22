@@ -202,6 +202,17 @@ describe("GradesPage", () => {
     expect(screen.queryByText(/Suspenso por portafolio/)).toBeNull();
   });
 
+  it("03MIAR: una actividad por debajo de su mínimo suspende aunque la media llegue", async () => {
+    renderAt("/notas?a=03MIAR");
+    expect(screen.getByRole("heading", { name: "Lo que la calculadora no comprueba" })).toBeTruthy();
+    for (const l of [/Foro/, /Análisis de un artículo/, /Proyecto de programación/]) await type(l, "9");
+    await type(/Retos de programación/, "4");
+    expect(screen.getByTestId("portfolio-warning").textContent).toMatch(/Por debajo de su mínimo: Retos de programación/);
+    await type(/Examen final/, "9");
+    expect(screen.getByText("Nota final: 8,5 · Suspenso")).toBeTruthy();
+    expect(screen.getByText("Hay una actividad por debajo de su mínimo")).toBeTruthy();
+  });
+
   it("persists the MH threshold and relabels the card", async () => {
     renderAt("/notas");
     await type("Umbral de MH", "9,3");

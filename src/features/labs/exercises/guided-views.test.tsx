@@ -48,7 +48,9 @@ function fill(step: GuidedStep, a: GuidedAnswer) {
       step.items.forEach((item, i) => fireEvent.change(screen.getByLabelText(item), { target: { value: a.picks[i] } }));
       return;
     case "choice":
-      throw new Error("sin tipos de elegir");
+      if (step.kind !== "choice") throw new Error("paso");
+      fireEvent.click(screen.getAllByRole("radio", { name: new RegExp(`${step.options.find((o) => o.id === a.pick)!.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) }).at(-1)!);
+      return;
   }
 }
 
