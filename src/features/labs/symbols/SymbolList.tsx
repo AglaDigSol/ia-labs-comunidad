@@ -22,7 +22,9 @@ function Row({
   onSelect: (id: string) => void;
 }) {
   return (
-    <li className="border-b border-border">
+    // Son unas 150 filas con fórmulas: al abrir, las que no se ven no se maquetan (57 px: el alto de una fila de una línea).
+    // La enfocada sale siempre entera: si no, se recorta su aro.
+    <li className="border-b border-border [contain-intrinsic-size:auto_57px] [content-visibility:auto] focus-within:[content-visibility:visible]">
       <button
         type="button"
         data-symbol-id={entry.id}
@@ -82,6 +84,31 @@ export function SymbolList({
     const t = setTimeout(() => setExpanded(true), 0);
     return () => clearTimeout(t);
   }, []);
+  // Con la página ya a la vista, las demás filas se maquetan de cuatro en cuatro: la lista queda como si no hubiera
+  // espera, también para el lector de pantalla y para buscar en la página. Si antes alguien toca, baja o usa el teclado,
+  // se completan todas en ese momento: así la lista no cambia de altura mientras se recorre.
+  useEffect(() => {
+    if (!expanded) return;
+    const rows = Array.from(ref.current?.querySelectorAll<HTMLElement>("li") ?? []).filter((li) => !li.style.contentVisibility);
+    const gestures = ["touchstart", "pointerdown", "wheel", "keydown", "scroll"];
+    let t = 0;
+    const stop = () => {
+      window.clearTimeout(t);
+      for (const g of gestures) window.removeEventListener(g, finish, true);
+    };
+    const complete = (n: number) => {
+      for (const li of rows.splice(0, n)) li.style.contentVisibility = "visible";
+      if (rows.length === 0) stop();
+    };
+    const finish = () => complete(rows.length);
+    const step = () => {
+      complete(4);
+      if (rows.length > 0) t = window.setTimeout(step, 30);
+    };
+    for (const g of gestures) window.addEventListener(g, finish, { capture: true, passive: true });
+    t = window.setTimeout(step, 600);
+    return stop;
+  }, [expanded, entries, grouped]);
   const visible = expanded ? entries : entries.slice(0, FIRST_PAINT_ROWS);
   const tabbableId = entries.some((e) => e.id === selectedId) ? selectedId : entries[0]?.id;
 

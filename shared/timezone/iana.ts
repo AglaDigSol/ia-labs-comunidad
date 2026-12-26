@@ -53,13 +53,18 @@ export function detectDeviceTimezone(): string {
   return DEFAULT_SOURCE_TIMEZONE;
 }
 
+// Zonas ya comprobadas: crear un Intl.DateTimeFormat es caro y al abrir una página se pregunta varias veces por la misma.
+const validZones = new Set<string>();
+
 /**
  * Comprueba si una cadena es un identificador de zona IANA válido.
  */
 export function isValidIanaTimezone(tz: string): boolean {
   if (!tz || typeof tz !== "string" || tz.trim() === "") return false;
+  if (validZones.has(tz)) return true;
   try {
     Intl.DateTimeFormat(undefined, { timeZone: tz });
+    validZones.add(tz);
     return true;
   } catch {
     return false;

@@ -11,7 +11,8 @@
   "type": "module",
   "sideEffects": [
     "*.css",
-    "./src/zod-config.ts"
+    "./src/zod-config.ts",
+    "./src/early.ts"
   ],
   "exports": {
     ".": "./src/embed/index.ts",

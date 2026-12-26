@@ -37,7 +37,7 @@ export function isValidZone(tz: string): boolean {
   }
 }
 
-function parts(tz: string, ms: number): Parts {
+function intlParts(tz: string, ms: number): Parts {
   const o: Record<string, string> = {};
   for (const p of formatter(tz).formatToParts(new Date(ms))) o[p.type] = p.value;
   return {
@@ -51,11 +51,50 @@ function parts(tz: string, ms: number): Parts {
   };
 }
 
-/** Minutos al este de UTC de `tz` en el instante `ms`. */
-export function offsetMin(tz: string, ms: number): number {
-  const p = parts(tz, ms);
+function computeOffset(tz: string, ms: number): number {
+  const p = intlParts(tz, ms);
   const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
   return Math.round((asUtc - Math.floor(ms / 1000) * 1000) / MIN);
+}
+
+// Intl es lento y el calendario pregunta cientos de veces. Entre dos cambios de hora de una zona pasan semanas:
+// si los dos extremos de un tramo de 8 días coinciden, el desfase es el mismo en todo el tramo.
+const SPAN = 8 * DAY;
+const WHOLE_MINUTES = Date.UTC(1973, 0, 1);
+const edges = new Map<string, number>();
+function edgeOffset(tz: string, n: number): number {
+  const key = `${tz} ${n}`;
+  let v = edges.get(key);
+  if (v === undefined) {
+    v = computeOffset(tz, n * SPAN);
+    edges.set(key, v);
+  }
+  return v;
+}
+
+/** Minutos al este de UTC de `tz` en el instante `ms`. */
+export function offsetMin(tz: string, ms: number): number {
+  const n = Math.floor(ms / SPAN);
+  const v = edgeOffset(tz, n);
+  return v === edgeOffset(tz, n + 1) ? v : computeOffset(tz, ms);
+}
+
+// Nombre corto de cada día de la semana («lun»): lo da Intl la primera vez que hace falta.
+const weekdays: string[] = [];
+
+/** Fecha y hora de pared: el desfase más una suma. Antes de 1973 hay zonas con desfases de segundos: ahí decide Intl. */
+function parts(tz: string, ms: number): Parts {
+  if (!(ms >= WHOLE_MINUTES)) return intlParts(tz, ms);
+  const d = new Date(ms + offsetMin(tz, ms) * MIN);
+  return {
+    year: d.getUTCFullYear(),
+    month: d.getUTCMonth() + 1,
+    day: d.getUTCDate(),
+    hour: d.getUTCHours(),
+    minute: d.getUTCMinutes(),
+    second: d.getUTCSeconds(),
+    weekday: (weekdays[d.getUTCDay()] ??= intlParts(tz, ms).weekday),
+  };
 }
 
 /** Hora de pared "aaaa-mm-ddThh:mm" en `tz` → instante (ms). En la hora repetida elige la primera. */

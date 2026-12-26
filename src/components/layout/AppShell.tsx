@@ -61,7 +61,8 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 
 export function Footer() {
   return (
-    <footer className="mt-12 border-t border-border pt-4 text-[14px] text-muted">
+    // Mientras se carga el contenido (recuadros «animate-pulse») el pie no se ve: si no, aparece arriba y luego salta.
+    <footer className="mt-12 border-t border-border pt-4 text-[14px] text-muted [main:has(.animate-pulse)>&]:invisible">
       <p>{t.app.disclaimer}</p>
       <p className="mt-1">
         {t.app.licenses} ·{" "}

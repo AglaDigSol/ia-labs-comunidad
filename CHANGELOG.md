@@ -28,6 +28,12 @@ Primeros ejercicios de 03MIAR y 05MIAR, y las dos asignaturas en la calculadora 
   (15/03/2027) de 05MIAR, y el tema de sus sesiones. Con las franjas, 05MIAR pasa de 3 a 11 calendarios filtrados; los
   nombres anteriores no cambian.
 
+### Cambiado
+
+- Carga más rápida, sin cambios de aspecto: el calendario calcula la hora de cada zona por tramos en vez de pedírsela a
+  `Intl` fecha por fecha; la página pedida empieza a bajar al arrancar (`src/early.ts`, declarado en `"sideEffects"`: si
+  no, el build lo descarta); la lista de símbolos pinta primero lo que se ve; y el pie espera a que la página esté lista.
+
 ## [0.21.0] - 2026-11-20
 
 Trece tipos nuevos en el banco de ejercicios, con corrección paso a paso, y las Evidencias 2 y 4 de 01MIAR en el
